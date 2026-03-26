@@ -2,6 +2,9 @@ const express = require('express');
 const authRoutes    = require('./routes/auth');
 const userRoutes    = require('./routes/users');
 const productRoutes = require('./routes/products');
+const eventRoutes   = require('./routes/events');
+const betRoutes     = require('./routes/bets');
+const walletRoutes  = require('./routes/wallet');
 const errorHandler  = require('./middleware/errorHandler');
 
 const app = express();
@@ -13,6 +16,9 @@ app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth',     authRoutes);
 app.use('/api/users',    userRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/events',   eventRoutes);
+app.use('/api/bets',     betRoutes);
+app.use('/api/wallet',   walletRoutes);
 
 app.use(errorHandler);
 
